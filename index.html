@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Театр» Моэма: экран встречи</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Интерактивный экран для встречи книжного клуба по роману Сомерсета Моэма «Театр»: дебаты героев, вопросы третьего акта и игра «Словарь эпохи».">
+<style>
+:root{--bg:#efe9f2;--card:#fff;--fg:#2a1535;--acc:#7a1f4a;--gold:#8a5a00;--mut:#6c5a77;--line:#cdbbd8;--lit:#c98a00;--v1:#7a1626;--v2:#b02a40;--spot:rgba(255,205,110,.38);--h:clamp(36px,6vh,66px);--fl:clamp(14px,3vh,30px);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b0f26;--card:#2a1838;--fg:#f3e9dc;--acc:#d8b04e;--gold:#d8b04e;--mut:#b7a3c4;--line:#4b2f5f;--lit:#ffd36b;--v1:#3b0912;--v2:#7a1626;--spot:rgba(255,196,110,.17)}}
+:root[data-theme="dark"]{--bg:#1b0f26;--card:#2a1838;--fg:#f3e9dc;--acc:#d8b04e;--gold:#d8b04e;--mut:#b7a3c4;--line:#4b2f5f;--lit:#ffd36b;--v1:#3b0912;--v2:#7a1626;--spot:rgba(255,196,110,.17)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse 65% 60% at 50% 40%,var(--spot),transparent 72%),var(--bg);color:var(--fg);font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;overflow-x:hidden}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:var(--fl);z-index:8;pointer-events:none;background:linear-gradient(rgba(255,255,255,.2),transparent 35%),repeating-linear-gradient(90deg,#6b4527 0 90px,#4e311b 90px 92px)}
+#app{min-height:100%;display:flex;flex-direction:column;padding:calc(var(--h) + 16px) clamp(2.2rem,9vw,9rem) var(--fl)}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;padding:.8rem 0;justify-content:center;border-bottom:1px solid var(--line)}
+.btn{font:inherit;font-size:clamp(14px,1.5vw,21px);color:var(--fg);background:transparent;border:2px solid var(--acc);border-radius:10px;padding:.45em 1em;cursor:pointer}
+.btn:hover,.btn.on{background:var(--acc);color:var(--bg)}
+.btn:focus-visible,input:focus-visible,.pl button:focus-visible{outline:3px solid var(--lit);outline-offset:2px}
+main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.3rem;padding:1.3rem 0 1.6rem;text-align:center}
+.card{width:100%;max-width:1200px;background:var(--card);border:2px solid var(--line);border-radius:22px 22px 6px 6px;padding:clamp(22px,4vw,56px) clamp(18px,4vw,56px) clamp(16px,2.5vw,30px)}
+.card.main{border-color:var(--acc)}
+.tag{font-style:italic;color:var(--gold);font-size:clamp(15px,1.8vw,26px);margin-bottom:.7em}
+.q{font-size:clamp(26px,4.2vw,64px);line-height:1.22;max-width:30ch;margin:0 auto}
+.q.w{font-size:clamp(40px,8vw,120px);letter-spacing:.02em;line-height:1.05}
+.q.p{font-size:clamp(28px,5vw,76px);line-height:1.1;max-width:none}
+.vs{font-size:.42em;font-style:italic;color:var(--mut);display:inline-block;margin:0 .5em}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;font-size:clamp(13px,1.4vw,21px);line-height:1.3;color:var(--mut);margin-top:.8rem}
+.m{font-size:clamp(22px,3vw,44px);font-style:italic;max-width:34ch;margin:.8em auto 0;min-height:1.3em;color:var(--acc)}
+.bulbs{display:flex;flex-wrap:wrap;gap:clamp(6px,1vw,14px);justify-content:center;margin-top:clamp(18px,3vw,36px)}
+.bulbs i{width:clamp(9px,1.3vw,18px);aspect-ratio:1;border-radius:50%;background:var(--line)}
+.bulbs i.on{background:var(--lit);box-shadow:0 0 14px 3px var(--lit)}
+.ctl{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:flex-end}
+#tm{font-size:clamp(22px,3vw,40px);min-width:3.5ch;color:var(--acc);align-self:center}
+h1{font-size:clamp(40px,8vw,120px);line-height:1;margin:0;font-weight:400;font-style:italic}
+.sub{font-size:clamp(18px,2.2vw,32px);color:var(--mut);margin:.5em 0 0}
+.hint{font-size:clamp(13px,1.3vw,18px);color:var(--mut)}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:.7rem 2rem;text-align:left;width:100%;max-width:1200px;font-size:clamp(13px,1.35vw,20px);line-height:1.3}
+.cast b{display:block;color:var(--acc);font-size:1.1em}
+.sc{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;align-items:center;font-size:clamp(16px,1.8vw,26px)}
+.pl{border:2px solid var(--line);border-radius:10px;padding:.2em .5em}
+.pl button{font:inherit;width:1.6em;border:0;border-radius:6px;background:var(--line);color:var(--fg);cursor:pointer;margin-left:.25em}
+input{font:inherit;font-size:inherit;padding:.4em .6em;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);max-width:14ch}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin-top:1.2rem;text-align:left}
+.opt{border:2px solid var(--line);border-radius:12px;padding:.55em .9em;font-size:clamp(15px,2vw,29px);line-height:1.25}
+.opt b{color:var(--gold);margin-right:.5em}
+.opt.ok{border-color:var(--acc);background:var(--acc);color:var(--bg)}
+.opt.ok b{color:var(--bg)}
+@media (max-width:700px){.opts,.who{grid-template-columns:1fr}}
+.cur{position:fixed;inset:0;z-index:9;display:flex;pointer-events:none}
+.cur b{flex:1;background:repeating-linear-gradient(90deg,var(--v1),var(--v2) 16px,var(--v1) 32px);box-shadow:inset -8px 0 14px rgba(0,0,0,.4);transition:transform 1.8s ease-in-out}
+.cur b:last-child{box-shadow:inset 8px 0 14px rgba(0,0,0,.4)}
+.cur.open b:first-child{transform:translateX(-84%)}
+.cur.open b:last-child{transform:translateX(84%)}
+.cur::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--h);background:linear-gradient(var(--v2),var(--v1));border-bottom:3px solid var(--lit);z-index:1}
+.cur::after{content:"";position:absolute;left:0;right:0;top:var(--h);height:14px;background:radial-gradient(circle at 10px 0,var(--lit) 7px,transparent 8px) 0 0/20px 14px repeat-x;z-index:1}
+@media (prefers-reduced-motion:reduce){.cur b{transition:none}}
+</style>
+</head>
+<body>
+<div class="cur" id="cur"><b></b><b></b></div>
+<div id="app">
+<nav id="nav">
+<button class="btn" data-m="home">Афиша</button>
+<button class="btn" data-m="a2">Акт II</button>
+<button class="btn" data-m="a3">Акт III</button>
+<button class="btn" data-m="fin">Словарь эпохи</button>
+<button class="btn" data-a="theme" aria-label="Сменить тему">Свет</button>
+<button class="btn" data-a="full" aria-label="Полный экран">На весь экран</button>
+</nav>
+<main id="main"></main>
+</div>
+<script>
+const R=[["Джулия Лэмберт","Главная героиня, 46-летняя блистательная актриса, которая превращает в театр всю свою жизнь."],
+["Майкл Госселин","Муж Джулии, в прошлом посредственный актёр, ставший успешным режиссёром и директором театра «Сиддонс»."],
+["Томас (Том) Феннел","Молодой бухгалтер, любовник Джулии, тщеславный юноша, использующий связь с известной актрисой ради продвижения в высшее общество."],
+["Роджер Госселин","Сын Джулии и Майкла, умный и проницательный молодой человек, который видит фальшь в поведении родителей."],
+["Эвис Крайтон","Молодая начинающая актриса, в которую влюбляется Том и ради которой просит Джулию дать ей роль."],
+["Долли де Фриз","Богатая светская дама, покровительница театра и близкая подруга, тайно влюблённая в Майкла."],
+["Иви (Эванджелина)","Преданная пожилая служанка и костюмерша Джулии, знающая все её секреты и привычки."],
+["Джимми Лэнгтон","Покойный антрепренёр и учитель Джулии, который разглядел её талант и дал путёвку на большую сцену. Появляется в воспоминаниях."]];
+const TOP=[["внутренний мир","Что важнее: быть любимым или быть нужным?"],
+["внутренний мир","Правда, которая ранит, или ложь, которая согревает?"],
+["внутренний мир","Что страшнее: потерять любовь или потерять себя?"],
+["внутренний мир","Что делает человека свободным: деньги, признание или умение быть собой?"],
+["роль и человек","Где в вашей жизни кончается роль и начинается вы сами? Назовите момент из книги."],
+["роль и человек","Что вы никогда не сыграли бы, даже ради успеха?"],
+["роль и человек","Какой ваш поступок в книге был «не по роли»?"],
+["роль и человек","Можно ли так убедительно сыграть чувство, что оно станет настоящим?"],
+["роль и человек","Кто в книге играет лучше всех? Где в его игре видны швы?"],
+["сцены","Какой сцены в книге вам не хватило? О чём она была бы?"],
+["сцены","Какая сцена в книге была лишней? Что изменится, если её вычеркнуть?"],
+["сцены","В какой сцене всё было по-настоящему, без игры?"],
+["сцены","Почему вы нужны этому сюжету? Что рассыпалось бы без вас?"],
+["сцены","Кто из героев по-настоящему счастлив? А вы?"],
+["сцены","Какая сцена показывает вас настоящим, а какая только вашу роль?"],
+["сцены","Если бы вам дали переписать финал, что вы оставили бы нетронутым?"]];
+const A3=["Какой герой оказался вам ближе всех, а чьи доводы было неприятно произносить?",
+"Что было сложнее: говорить за героя или за себя?",
+"Чей довод в дебатах оказался ближе всего к вашему настоящему мнению?",
+"Был ли момент, когда вы согласились с героем, которого осуждали после чтения?",
+"Кому из героев вы сочувствуете, а кого осуждаете? Оценка осталась такой же, как после чтения?",
+"Кто в этой книге самый честный и почему?",
+"Кто пострадал в этой истории больше всех? Виновата ли в этом Джулия?",
+"Умение играть: это талант или защита?",
+"Финал: победа или поражение Джулии?",
+"Что в Джулии вас восхищает, а что раздражает?",
+"Есть ли в вашей жизни человек, который всегда немного играет? А роль, из которой вы сами не всегда легко выходите?",
+"Что вы взяли бы у Джулии для себя, а что оставили бы ей?",
+"Если бы вы встретили Джулию сегодня, что бы вы ей сказали?",
+"Изменилось ли ваше мнение о книге после дебатов?",
+"Удалось ли вам сохранить грань между мнением и ролью?"];
+const W=[["Антрепренёр","Организатор и владелец театрального дела: нанимает актёров, арендует зал, отвечает за деньги.",["Помощник режиссёра, который следит за порядком за кулисами.","Художник, расписывающий декорации.","Критик, пишущий рецензии на премьеры."]],
+["Меценат","Богатый покровитель искусства, который вкладывает деньги в театр или художника.",["Театральный критик, чьё слово решает судьбу спектакля.","Билетёр, который провожает зрителей в ложи.","Актёр, играющий благородных стариков."]],
+["Бенефис","Спектакль в честь одного артиста, сбор от которого идёт ему.",["Праздничный банкет после премьеры.","Первое представление новой пьесы.","Гастроли труппы за границей."]],
+["Ангажемент","Приглашение актёра на роль или в труппу по договору.",["Репетиция без костюмов и декораций.","Тайное соглашение между двумя соперницами.","Отзыв критика о спектакле."]],
+["Инженю","Амплуа наивной юной девушки.",["Изобретатель сценических механизмов.","Актриса, исполняющая только комические роли.","Девушка, продающая программки в фойе."]],
+["Субретка","Амплуа бойкой горничной в комедии.",["Вторая актриса, дублирующая главную.","Костюмерша, шьющая платья для спектакля.","Помощница фокусника в цирке."]],
+["Травести","Исполнение женской роли мужчиной или мужской роли женщиной.",["Быстрая смена костюма прямо на сцене.","Спектакль-пародия на известную пьесу.","Накладной нос и грим для комических ролей."]],
+["Суфлёр","Человек в будке, который подсказывает актёрам забытый текст.",["Человек, который открывает и закрывает занавес.","Театральный осветитель.","Актёр, читающий пролог перед спектаклем."]],
+["Рампа","Ряд ламп по переднему краю сцены, а также сам этот край.",["Лестница между сценой и залом.","Тяжёлый занавес перед сценой.","Помост в центре сцены для главных актёров."]],
+["Уборная","В театре: комната, где артист переодевается и гримируется.",["Туалетная комната для зрителей в антракте.","Склад театральных костюмов.","Кабинет директора театра."]],
+["Моветон","Дурной тон, нарушение приличий.",["Обязательный вечерний костюм в театр.","Модный парижский фасон шляпы.","Негромкие аплодисменты в конце акта."]],
+["Партер","Места в зале перед сценой, на первом этаже.",["Верхний ярус зала с самыми дешёвыми местами.","Отдельные места для знатных гостей.","Площадка для оркестра перед сценой."]]];
+const $=s=>document.querySelector(s),app=$("#main"),rnd=n=>Math.floor(Math.random()*n);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let mode="home",i=0,pair=null,ti=0,ut=[],pts={},rev=false,ho=null,mask=true,pl=R.map(r=>[r[0],0]),tmr=null,left=0,spin=null;
+const bulbs=(n,k)=>'<div class="bulbs">'+Array.from({length:n},(_,j)=>'<i class="'+(j<k?"on":"")+'"></i>').join("")+"</div>";
+const card=(tag,txt,k,n,cls)=>'<div class="card '+(cls||"")+'"><div class="tag">'+tag+'</div>'+txt+bulbs(n,k)+"</div>";
+const TM='<button class="btn" data-a="t">Таймер 60 с</button><span id="tm"></span>';
+function stopT(){clearInterval(tmr);tmr=null}
+function tick(){stopT();left=60;const e=$("#tm");e.textContent=left;tmr=setInterval(()=>{left--;e.textContent=left>0?left:"Время!";if(left<=0)stopT()},1000)}
+function nextTopic(){let f=TOP.map((_,j)=>j).filter(j=>!ut.includes(j));if(!f.length){ut=[];f=TOP.map((_,j)=>j)}ti=f[rnd(f.length)];ut.push(ti)}
+function newPair(){stopT();clearInterval(spin);let n=0;const e=()=>R[rnd(R.length)][0];
+spin=setInterval(()=>{n++;const el=$("#pr");if(n<12){if(el)el.innerHTML=e()+'<span class="vs">против</span>'+e()}else{clearInterval(spin);const a=rnd(R.length);let b=rnd(R.length);while(b===a)b=rnd(R.length);pair=[a,b];nextTopic();render()}},90)}
+function a2(){
+const board=R.map((_,k)=>k).filter(k=>pts[k]).sort((x,y)=>pts[y]-pts[x]).map(k=>'<span class="pl">'+R[k][0].split(" ")[0]+' <b>'+pts[k]+'</b></span>').join("");
+return card("Акт II. Дебаты героев"+(pair?". Тема: "+TOP[ti][0]:""),'<div class="q p" id="pr">'+(pair?R[pair[0]][0]+'<span class="vs">против</span>'+R[pair[1]][0]:"Кто сегодня поспорит?")+"</div>"+(pair?'<div class="who"><div>'+R[pair[0]][1]+"</div><div>"+R[pair[1]][1]+'</div></div><div class="m">'+TOP[ti][1]+'</div><div class="hint">Отвечайте от лица героя, изнутри: чего он хочет и чего боится. Остальные слушают и голосуют руками.</div>':""),ut.length,TOP.length)+
+'<div class="ctl"><button class="btn" data-a="pair">Новая пара</button>'+(pair?'<button class="btn" data-a="topic">Другая тема</button>'+TM:"")+"</div>"+
+(pair?'<div class="ctl"><button class="btn" data-w="0">Убедительнее: '+R[pair[0]][0]+'</button><button class="btn" data-w="1">Убедительнее: '+R[pair[1]][0]+"</button></div>":"")+
+(board?'<div class="sc">Победы в спорах: '+board+"</div>":"")+'<div class="hint">Пробел крутит новую пару</div>'}
+function a3(){
+const L=A3.length,last=i===L-1;
+return card(last?"Главный вопрос вечера":"Акт III. Снимаем маски, вопрос "+(i+1)+" из "+L,mask?'<div class="q w">Маска</div><div class="m">Снимите маску, чтобы открыть вопрос.</div>':'<div class="q">'+A3[i]+"</div>",i+1,L,last?"main":"")+
+'<div class="ctl"><button class="btn" data-a="prev">Назад</button><button class="btn" data-a="'+(mask?"mask":"next")+'">'+(mask?"Снять маску":"Дальше")+'</button>'+TM+'</div><div class="hint">Теперь отвечаем от себя, без роли. Пробел снимает маску и листает.</div>'}
+function score(){return 'Очки героев: '+pl.map((p,n)=>'<span class="pl">'+p[0].split(" ")[0]+' <b>'+p[1]+'</b><button data-s="'+n+':1" aria-label="Плюс">+</button><button data-s="'+n+':-1" aria-label="Минус">−</button></span>').join("")}
+function hintOpts(){const w=W[i],a=[[w[1],1]].concat(w[2].map(x=>[x,0]));for(let j=a.length-1;j>0;j--){const k=rnd(j+1);[a[j],a[k]]=[a[k],a[j]]}ho=a}
+function fin(){const w=W[i];
+return card("Словарь эпохи, слово "+(i+1)+" из "+W.length+". Отвечайте как ваш герой",'<div class="q w">'+w[0]+'</div><div class="m">'+(rev?w[1]:"")+"</div>"+(ho?'<div class="opts">'+ho.map((o,k)=>'<div class="opt'+(rev&&o[1]?" ok":"")+'"><b>'+"АБВГ"[k]+"</b>"+o[0]+"</div>").join("")+'</div><div class="hint">Кто первым назовёт букву, приносит очко своему герою.</div>':""),i+1,W.length)+
+'<div class="ctl"><button class="btn" data-a="prev">Назад</button><button class="btn" data-a="hint">Подсказка: 4 варианта</button><button class="btn" data-a="rev">'+(rev?"Скрыть значение":"Показать значение")+'</button><button class="btn" data-a="next">Дальше</button></div><div class="sc" id="sc">'+score()+'</div><div class="hint">Играем в тех же ролях: версию значения каждая пишет от лица своего героя, и очко получает герой. Если долго молчим, ведущая открывает подсказку из четырёх вариантов.</div>'}
+function home(){return '<div><h1>Театр</h1><p class="sub">Сомерсет Моэм. Вечер книжного клуба</p></div><div class="ctl"><button class="btn" data-m="a2">Акт II: дебаты героев</button><button class="btn" data-m="a3">Акт III: снимаем маски</button><button class="btn" data-m="fin">Словарь эпохи</button></div><div class="tag">Действующие лица</div><div class="cast">'+R.map(r=>"<div><b>"+r[0]+"</b>"+r[1]+"</div>").join("")+"</div>"}
+function render(){
+document.querySelectorAll("#nav [data-m]").forEach(b=>b.classList.toggle("on",b.dataset.m===mode));
+app.innerHTML=mode==="home"?home():mode==="a2"?a2():mode==="a3"?a3():fin()}
+function go(m){mode=m;i=0;rev=false;ho=null;mask=true;stopT();clearInterval(spin);render()}
+function step(d){stopT();rev=false;ho=null;mask=true;const n=mode==="fin"?W.length:A3.length;i=Math.max(0,Math.min(n-1,i+d));render()}
+function act(a){
+if(a==="next"){if(mode==="fin"&&!rev){rev=true;render()}else step(1)}
+else if(a==="prev")step(-1);
+else if(a==="mask"){mask=false;render()}
+else if(a==="pair")newPair();
+else if(a==="topic"){nextTopic();stopT();render()}
+else if(a==="hint"){hintOpts();render()}
+else if(a==="rev"){rev=!rev;render()}
+else if(a==="t")tick();
+else if(a==="theme"){const d=document.documentElement,dk=d.dataset.theme?d.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dk?"light":"dark"}
+else if(a==="full"){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.m)go(b.dataset.m);
+else if(b.dataset.w!==undefined){const k=pair[+b.dataset.w];pts[k]=(pts[k]||0)+1;render()}
+else if(b.dataset.s){const[n,d]=b.dataset.s.split(":");pl[n][1]+=+d;$("#sc").innerHTML=score()}
+else if(b.dataset.a)act(b.dataset.a)});
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT"){if(e.key==="Enter")act("add");return}
+if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();mode==="a2"?act("pair"):mode==="home"?go("a2"):mode==="a3"&&mask?act("mask"):act("next")}
+else if(e.key==="ArrowLeft"&&mode!=="a2")act("prev");
+else if(e.key==="f"||e.key==="F"||e.key==="а"||e.key==="А")act("full");
+else if(e.key==="Escape")go("home")});
+render();
+requestAnimationFrame(()=>setTimeout(()=>$("#cur").classList.add("open"),150));
+</script>
+</body>
+</html>
